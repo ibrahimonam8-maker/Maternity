@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.A.R.E Pro - Maternal Emergency Tracking</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Dashboard -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>C.A.R.E Pro</h1>
+            <p>Maternal Emergency Tracking System</p>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>High-risk Cases</h3>
+                    <p class="stat-number">12</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Upcoming Appointments</h3>
+                    <p class="stat-number">8</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Action Cards -->
+        <div class="main-cards">
+            <div class="action-card" onclick="openModal('patientModal')">
+                <div class="card-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>Register Patient</h3>
+            </div>
+            <div class="action-card" onclick="openModal('riskModal')">
+                <div class="card-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Risk Profiling</h3>
+            </div>
+            <div class="action-card" onclick="openModal('treatmentModal')">
+                <div class="card-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Treatment Protocols</h3>
+            </div>
+            <div class="action-card" onclick="openModal('referralModal')">
+                <div class="card-icon">
+                    <i class="fas fa-file-medical"></i>
+                </div>
+                <h3>Referral Form</h3>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showSection('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="openModal('patientModal')">
+                <i class="fas fa-users"></i>
+                <span>Patients</span>
+            </div>
+            <div class="nav-item" onclick="openModal('riskModal')">
+                <i class="fas fa-chart-line"></i>
+                <span>Risk Profiling</span>
+            </div>
+            <div class="nav-item" onclick="openModal('treatmentModal')">
+                <i class="fas fa-prescription-bottle-alt"></i>
+                <span>Protocols</span>
+            </div>
+            <div class="nav-item" onclick="openModal('referralModal')">
+                <i class="fas fa-file-alt"></i>
+                <span>Referrals</span>
+            </div>
+            <div class="nav-item" onclick="openModal('appointmentModal')">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Appointments</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Patient Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Patient Registration</h2>
+                <span class="close" onclick="closeModal('patientModal')">&times;</span>
+            </div>
+            
+            <!-- Page 1: Bio Data -->
+            <div id="bioDataPage" class="modal-page active">
+                <h3>BIO DATA</h3>
+                <form class="patient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="secondName">Second Name</label>
+                            <input type="text" id="secondName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="surname">Surname</label>
+                            <input type="text" id="surname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobileNo">Mobile No.</label>
+                            <input type="tel" id="mobileNo" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="county">Residence - County</label>
+                            <input type="text" id="county" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subCounty">Sub-county / Physical Address</label>
+                            <input type="text" id="subCounty" required>
+                        </div>
+                    </div>
+                    
+                    <h4>Next of Kin</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="kinFirstName">First Name</label>
+                            <input type="text" id="kinFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kinSecondName">Second Name</label>
+                            <input type="text" id="kinSecondName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kinSurname">Surname</label>
+                            <input type="text" id="kinSurname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="relationship">Relationship</label>
+                            <select id="relationship" required>
+                                <option value="">Select Relationship</option>
+                                <option value="spouse">Spouse</option>
+                                <option value="parent">Parent</option>
+                                <option value="sibling">Sibling</option>
+                                <option value="child">Child</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kinMobileNo">Mobile Number</label>
+                            <input type="tel" id="kinMobileNo" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-note">
+                        <p><i class="fas fa-info-circle"></i> All fields must be filled before proceeding to the next page.</p>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-primary" onclick="nextPage('ancProfilePage')">Next</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Page 2: ANC Profile -->
+            <div id="ancProfilePage" class="modal-page">
+                <h3>ANC PROFILE</h3>
+                <form class="patient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ancNo">ANC No.</label>
+                            <input type="text" id="ancNo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parity">Parity</label>
+                            <select id="parity" required>
+                                <option value="">Select Parity</option>
+                                <option value="1+0">1+0</option>
+                                <option value="1+1">1+1</option>
+                                <option value="1+2">1+2</option>
+                                <option value="1+3">1+3</option>
+                                <option value="1+4">1+4</option>
+                                <option value="1+5">1+5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gravida">Gravida</label>
+                            <input type="number" id="gravida" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lmp">LMP (dd/mm/yyyy)</label>
+                            <input type="date" id="lmp" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edd">EDD (dd/mm/yyyy)</label>
+                            <input type="date" id="edd" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gbd">GBD (dd/mm/yyyy)</label>
+                            <input type="date" id="gbd" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bloodGroup">Blood Group</label>
+                            <select id="bloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="AB">AB</option>
+                                <option value="O">O</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="serology">Serology</label>
+                            <input type="text" id="serology" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="khan">Khan</label>
+                            <input type="text" id="khan" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="urineAnalysis">Urine Analysis</label>
+                            <input type="text" id="urineAnalysis" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hb">Hb</label>
+                            <input type="text" id="hb" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="prevPage('bioDataPage')">Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextPage('vitalsPage')">Next</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Page 3: Vitals -->
+            <div id="vitalsPage" class="modal-page">
+                <h3>VITALS</h3>
+                <form class="patient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bp">BP (Blood Pressure)</label>
+                            <input type="text" id="bp" placeholder="e.g., 120/80" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="temp">Temp (Temperature)</label>
+                            <input type="text" id="temp" placeholder="e.g., 36.5°C" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pulse">Pulse</label>
+                            <input type="number" id="pulse" placeholder="bpm" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resp">Resp (Respiratory Rate)</label>
+                            <input type="number" id="resp" placeholder="breaths/min" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="spo2">SPO2</label>
+                            <input type="number" id="spo2" placeholder="%" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fhr">FHR (Fetal Heart Rate)</label>
+                            <input type="number" id="fhr" placeholder="bpm" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="presentingSymptoms">Presenting Symptoms</label>
+                        <textarea id="presentingSymptoms" rows="4" placeholder="Describe the patient's presenting symptoms..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lie">Findings - Lie</label>
+                            <input type="text" id="lie" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fh">Findings - FH</label>
+                            <input type="text" id="fh" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pres">Findings - Pres</label>
+                            <input type="text" id="pres" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="prevPage('ancProfilePage')">Back</button>
+                        <button type="button" class="btn btn-success" onclick="submitPatient()">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Profiling Modal -->
+    <div id="riskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Risk Profiling</h2>
+                <span class="close" onclick="closeModal('riskModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form class="risk-form">
+                    <div class="form-group">
+                        <label for="patientSelect">Select Patient</label>
+                        <select id="patientSelect" required>
+                            <option value="">Select Patient</option>
+                            <option value="patient1">Jane Doe</option>
+                            <option value="patient2">Mary Smith</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="riskFactors">Risk Factors</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="hypertension"> Hypertension</label>
+                            <label><input type="checkbox" value="diabetes"> Diabetes</label>
+                            <label><input type="checkbox" value="previousCS"> Previous C-Section</label>
+                            <label><input type="checkbox" value="multiplePregnancy"> Multiple Pregnancy</label>
+                            <label><input type="checkbox" value="advancedAge"> Advanced Maternal Age</label>
+                            <label><input type="checkbox" value="bleedingDisorder"> Bleeding Disorder</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="riskLevel">Risk Level</label>
+                        <select id="riskLevel" required>
+                            <option value="">Select Risk Level</option>
+                            <option value="low">Low Risk</option>
+                            <option value="medium">Medium Risk</option>
+                            <option value="high">High Risk</option>
+                            <option value="critical">Critical Risk</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="riskNotes">Additional Notes</label>
+                        <textarea id="riskNotes" rows="4" placeholder="Additional risk assessment details..."></textarea>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-primary" onclick="saveRiskProfile()">Save Risk Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Treatment Protocol Modal -->
+    <div id="treatmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Treatment Protocols</h2>
+                <span class="close" onclick="closeModal('treatmentModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="protocol-cards">
+                    <div class="protocol-card">
+                        <div class="protocol-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>PET (Pre-eclampsia)</h3>
+                        <p>Management protocols for pre-eclampsia cases</p>
+                        <button class="btn btn-outline">View Protocol</button>
+                    </div>
+                    
+                    <div class="protocol-card">
+                        <div class="protocol-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>APH (Antepartum Hemorrhage)</h3>
+                        <p>Emergency protocols for antepartum hemorrhage</p>
+                        <button class="btn btn-outline">View Protocol</button>
+                    </div>
+                    
+                    <div class="protocol-card">
+                        <div class="protocol-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>PPH (Postpartum Hemorrhage)</h3>
+                        <p>Postpartum hemorrhage management guidelines</p>
+                        <button class="btn btn-outline">View Protocol</button>
+                    </div>
+                    
+                    <div class="protocol-card">
+                        <div class="protocol-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Add New Protocol</h3>
+                        <p>Create custom treatment protocols</p>
+                        <button class="btn btn-outline">Add Protocol</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral Form Modal -->
+    <div id="referralModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Referral Form</h2>
+                <span class="close" onclick="closeModal('referralModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form class="referral-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="referralPatient">Patient Name</label>
+                            <select id="referralPatient" required>
+                                <option value="">Select Patient</option>
+                                <option value="patient1">Jane Doe</option>
+                                <option value="patient2">Mary Smith</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="referralDate">Referral Date</label>
+                            <input type="date" id="referralDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="referringDoctor">Referring Doctor</label>
+                            <input type="text" id="referringDoctor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="referringFacility">Referring Facility</label>
+                            <input type="text" id="referringFacility" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="referralReason">Reason for Referral</label>
+                        <textarea id="referralReason" rows="4" placeholder="Detailed reason for referral..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="referralUrgency">Urgency Level</label>
+                        <select id="referralUrgency" required>
+                            <option value="">Select Urgency</option>
+                            <option value="routine">Routine</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="referralNotes">Additional Notes</label>
+                        <textarea id="referralNotes" rows="3" placeholder="Additional information..."></textarea>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-primary" onclick="saveReferral()">Save Referral</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Appointments</h2>
+                <span class="close" onclick="closeModal('appointmentModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form class="appointment-form">
+                    <div class="form-group">
+                        <label for="appointmentPatient">Patient Name</label>
+                        <select id="appointmentPatient" required>
+                            <option value="">Select Patient</option>
+                            <option value="patient1">Jane Doe</option>
+                            <option value="patient2">Mary Smith</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Time</label>
+                            <input type="time" id="appointmentTime" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentReason">Reason for Appointment</label>
+                        <textarea id="appointmentReason" rows="3" placeholder="Reason for follow-up appointment..." required></textarea>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-primary" onclick="saveAppointment()">Save Appointment</button>
+                    </div>
+                </form>
+                
+                <div class="upcoming-appointments">
+                    <h3>Upcoming Appointments</h3>
+                    <div class="appointment-list">
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Jane Doe</h4>
+                                <p>Tomorrow, 10:00 AM</p>
+                                <span class="appointment-reason">Follow-up check</span>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-sm btn-outline">Edit</button>
+                                <button class="btn btn-sm btn-danger">Cancel</button>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Mary Smith</h4>
+                                <p>Friday, 2:00 PM</p>
+                                <span class="appointment-reason">ANC visit</span>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="btn btn-sm btn-outline">Edit</button>
+                                <button class="btn btn-sm btn-danger">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
